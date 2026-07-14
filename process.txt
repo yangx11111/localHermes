@@ -1,0 +1,49 @@
+任务 01 前置状态：基础入门与 TUI 课程均已完成。
+
+统一项目路径：D:\tmp\RuyiHermesAgent。
+
+角色与环境：项目根目录是 D:\tmp\RuyiHermesAgent。读取 AGENTS.md、apps\desktop\README.md、package.json 及桌面入口代码。
+
+任务：画出 React 渲染进程、Preload、Electron 主进程、Hermes Python 后端与模型工具链，并引用真实文件。
+
+边界：只读，不安装依赖、不启动、不构建；不得把 TUI 链路当成桌面链路。
+
+输出与验收：输出架构图、职责表、调用链、关键文件、风险和任务 02 检查项。
+
+任务 02 前置状态：任务 01 已确认桌面端真实架构。
+
+统一项目路径：D:\tmp\RuyiHermesAgent。
+
+角色与环境：项目根目录是 D:\tmp\RuyiHermesAgent。检查 apps\desktop 下 src、electron、scripts、assets、public、dist、release 及 apps\shared。
+
+任务：区分源码、开发产物、构建产物和发布产物，追踪 package.json 中的 dev、build、pack 和 dist:win 脚本。
+
+边界：不修改文件，不把不存在的 dist 或 release 描述为已构建。
+
+输出与验收：输出目录地图、脚本到产物映射、关键配置、缓存目录和清理边界。
+
+任务 03 前置状态：任务 02 已形成桌面项目地图。
+
+统一项目路径：D:\tmp\RuyiHermesAgent。
+
+角色与环境：项目根目录是 D:\tmp\RuyiHermesAgent。检查 PowerShell、Node、npm、Python、Git、Electron、Vite、TypeScript、electron-builder、node-pty、磁盘和根 node_modules。
+
+任务：读取 engines、锁文件和 assert-root-install 脚本，判断真实版本与安装位置要求。
+
+边界：只检查不安装，不修改 PATH 和锁文件；发现缺口后暂停等待学生授权。
+
+输出与验收：输出版本表、满足项、缺失项、冲突、建议命令和能否进入任务 04。
+
+任务 04 前置状态：任务 03 已由学生批准需要安装的依赖。
+
+统一项目路径：D:\tmp\RuyiHermesAgent。
+
+角色与环境：项目根目录是 D:\tmp\RuyiHermesAgent。严格按根 package-lock 和工作区规则准备桌面依赖。
+
+任务：优先在仓库根执行 npm ci，再用 npm ls 核对 electron、electron-builder、vite 和 typescript。
+
+边界：不在 apps\desktop 单独 npm install，不全局安装 Electron，不运行 audit fix 或升级依赖；系统软件安装前再次暂停。
+
+输出与验收：输出命令、安装位置、版本、耗时、警告、锁文件是否变化和任务 05 前置状态。
+
+任务5：请确认我的git已经配置成功，并且，桌面端依赖已经准备就绪。你要真实的帮我构建桌面端应用并真实启动，我要看到实际的效果。

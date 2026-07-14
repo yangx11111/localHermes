@@ -20,7 +20,11 @@ const distDir = resolve(root, 'dist')
 mkdirSync(distDir, { recursive: true })
 
 const mainEntry = resolve(root, 'electron/main.ts')
-const mainOut = resolve(distDir, 'electron-main.mjs')
+// CJS (not ESM) so `import { app } from 'electron'` is compiled to
+// `require('electron')`. Electron's CommonJS loader always resolves that to the
+// builtin module; the ESM form can resolve to the `electron` npm package
+// (which exports a path string, not the API) on this Windows toolchain.
+const mainOut = resolve(distDir, 'electron-main.cjs')
 const preloadEntry = resolve(root, 'electron/preload.ts')
 const preloadOut = resolve(distDir, 'electron-preload.js')
 
@@ -33,18 +37,15 @@ const define = isDev
   ? {}
   : { 'process.env.HERMES_DESKTOP_IS_PACKAGED': JSON.stringify(true) }
 
-// Bundle main.ts → dist/electron-main.mjs
+// Bundle main.ts → dist/electron-main.cjs
 await build({
   entryPoints: [mainEntry],
   bundle: true,
   platform: 'node',
-  format: 'esm',
+  format: 'cjs',
   target: 'node20',
   outfile: mainOut,
   external,
-  banner: {
-    js: "import { createRequire } from 'module'; const require = createRequire(import.meta.url);",
-  },
   define,
   logLevel: 'info',
 })
